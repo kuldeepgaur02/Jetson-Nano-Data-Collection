@@ -1,0 +1,25 @@
+[Unit]
+Description=HMI Daily Data Collector Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jetson
+WorkingDirectory=/home/jetson/hmi_collector
+ExecStart=/usr/bin/python3 /home/jetson/hmi_collector/collector.py --mode scheduled
+
+# Restart policy
+Restart=always
+RestartSec=30
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hmi-collector
+
+# Environment
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target

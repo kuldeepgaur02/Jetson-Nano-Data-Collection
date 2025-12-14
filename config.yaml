@@ -1,0 +1,40 @@
+
+schedule:
+  collection_time: "02:00"  
+  timezone: "Asia/Kathmandu"
+
+hmi:
+  protocol: "modbus_tcp"
+  
+  modbus:
+    host: "192.168.1.100"  
+    port: 502
+    unit_id: 1
+    start_register: 0
+    register_count: 100
+
+
+cloud_db:
+  type: "mysql"
+  host: "your-cloud-sql-instance.googleapis.com"
+  port: 3306
+  database: "factory_data"
+  username: "cloud_user"
+  password: "cloud_password"
+  table_name: "hmi_daily_data"
+  use_ssl: false
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "/home/jetson/hmi_collector/logs/collector.log"
+  max_log_size_mb: 10
+  backup_count: 5
+
+# Data Processing
+processing:
+  add_timestamp: true
+  timestamp_column: "collection_timestamp"
+  fill_null_with: null
+  validate_data: true
+  skip_invalid_rows: false
